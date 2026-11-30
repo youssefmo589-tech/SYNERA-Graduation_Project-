@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:synera_graduation_project/Custome_Widgets/TitleWidget.dart';
 
 import '../AppRoutes/AppRouteName/AppRouteName.dart';
 import '../Theme/AppColors/AppColors.dart';
@@ -83,77 +84,10 @@ class _SplashScreenState extends State<SplashScreen>
                 left: 0,
                 bottom: 138,
 
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Container(
-                        height: 1,
-                        decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                                begin: Alignment.centerRight,
-                                end: Alignment.centerLeft,
-                                colors: [
-                                  AppColors.lightblue,
-                                  Colors.transparent,
-
-
-                                ])
-
-                        ),
-                      ),
-                    ),
-
-                    Expanded(
-                        flex: 2,
-                        child:
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 14),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            spacing: 5,
-                            children: [
-                              Text(
-                                "Collective Intelligence.",
-                                style: theme.titleSmall?.copyWith(
-                                    color: AppColors.lightgrey,
-                                    fontFamily: "Poppins",
-                                    fontSize: 12), textAlign: TextAlign.start,
-                              ),
-
-                              Text(
-                                "Individualized Finance.",
-                                style: theme.titleSmall?.copyWith(
-                                    color: AppColors.lightgrey,
-                                    fontFamily: "Poppins",
-                                    fontSize: 12), textAlign: TextAlign.start,
-                              ),
-
-
-                            ],
-                          ),
-                        )
-                    ),
-
-                    Expanded(
-                      child: Container(
-                        height: 1,
-                        decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                                end: Alignment.centerRight,
-                                begin: Alignment.centerLeft,
-                                colors: [
-                                  AppColors.lightblue,
-                                  Colors.transparent,
-
-
-                                ])
-
-                        ),
-                      ),
-                    )
-
-                  ],
-                )
+                child: TitleWidget(
+                  flex: 2,
+                  title1: "Collective Intelligence.",
+                  title2: "Individualized Finance.",)
 
             ),
             Positioned(

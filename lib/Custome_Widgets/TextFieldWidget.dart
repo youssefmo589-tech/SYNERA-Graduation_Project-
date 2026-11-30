@@ -39,6 +39,7 @@ class TextFieldWidget extends StatelessWidget {
         autovalidateMode: AutovalidateMode.onUnfocus,
         controller: controller,
         decoration: InputDecoration(
+            errorMaxLines: 4,
           prefixIcon: prefixicon,
             prefixIconConstraints: const BoxConstraints(
               minWidth: 30,

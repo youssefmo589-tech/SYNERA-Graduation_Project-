@@ -1,9 +1,8 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:synera_graduation_project/Features/SignIn/presentation/LoginScreen.dart';
 import 'package:synera_graduation_project/core/SplashScreen/SplashScreen.dart';
 
-import '../../../Features/SignUp/presentation/SignUpScreen.dart';
+import '../../../Features/LayoutView/presentation/LayoutView.dart';
 import '../AppRouteName/AppRouteName.dart';
 
 class AppConfig {
@@ -14,6 +13,9 @@ class AppConfig {
 
       case AppRouteName.login:
         return MaterialPageRoute(builder: (context) => LoginScreen());
+
+      case AppRouteName.LayoutView:
+        return MaterialPageRoute(builder: (context) => LayoutView());
     }
     return null;
   }
