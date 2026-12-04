@@ -121,7 +121,10 @@ class _HomeScreenState extends State<HomeScreen> {
                                 spacing: 16,
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Row(children: [
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment
+                                        .spaceBetween,
+                                    children: [
                                     Column(
                                       crossAxisAlignment: CrossAxisAlignment
                                           .start,
@@ -152,6 +155,51 @@ class _HomeScreenState extends State<HomeScreen> {
 
                                       ],
                                     ),
+
+                                      SizedBox(
+                                        width: 92,
+                                        height: 92,
+                                        child: Stack(
+                                          alignment: Alignment.center,
+                                          children: [
+                                            const SizedBox(
+                                              width: 92,
+                                              height: 92,
+                                              child: CircularProgressIndicator(
+                                                value: 0.78,
+                                                strokeWidth: 10,
+                                                backgroundColor: AppColors
+                                                    .bottombarbackground,
+                                                valueColor: AlwaysStoppedAnimation<
+                                                    Color>(Colors.white),
+                                                strokeCap: StrokeCap.round,
+                                              ),
+                                            ),
+                                            Column(
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: const [
+                                                Text(
+                                                  '78',
+                                                  style: TextStyle(
+                                                    fontSize: 30,
+                                                    fontWeight: FontWeight.bold,
+                                                    color: AppColors.white,
+                                                    height: 1.0,
+                                                  ),
+                                                ),
+                                                SizedBox(height: 4),
+                                                Text(
+                                                  'of 100',
+                                                  style: TextStyle(
+                                                    fontSize: 10,
+                                                    color: AppColors.lightgrey,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ],
+                                        ),
+                                      )
 
 
                                   ],),
