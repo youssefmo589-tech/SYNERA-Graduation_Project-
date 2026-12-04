@@ -29,19 +29,29 @@ class ButtonWidget extends StatelessWidget {
           ],
         )
             : LinearGradient(
-          colors: [AppColors.buttonColor],
-        ),
+                colors: [AppColors.buttonColor, AppColors.buttonColor],
+              ),
         borderRadius: BorderRadius.circular(islogin ? 26 : 10),
       ),
       child: Center(
-        child: Text(
-          title,
+        child: islogin
+            ? Text(
+                title,
           style: const TextStyle(
             color: AppColors.black,
             fontWeight: FontWeight.w600,
             fontSize: 15,
           ),
-        ),
+              )
+            : Text(
+                title,
+                style: const TextStyle(
+                  color: AppColors.black,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 15,
+                ),
+                textAlign: TextAlign.start,
+              ),
       ),
     );
   }

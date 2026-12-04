@@ -35,6 +35,10 @@ class $AssetsIconsGen {
   /// File path: assets/icons/lock.svg
   SvgGenImage get lock => const SvgGenImage('assets/icons/lock.svg');
 
+  /// File path: assets/icons/notificationicon.svg
+  SvgGenImage get notificationicon =>
+      const SvgGenImage('assets/icons/notificationicon.svg');
+
   /// File path: assets/icons/stars.svg
   SvgGenImage get stars => const SvgGenImage('assets/icons/stars.svg');
 
@@ -50,6 +54,7 @@ class $AssetsIconsGen {
     gogle,
     home,
     lock,
+    notificationicon,
     stars,
     statistics,
   ];
@@ -58,33 +63,73 @@ class $AssetsIconsGen {
 class $AssetsImagesGen {
   const $AssetsImagesGen();
 
+  /// File path: assets/images/AppIcon-01.png
+  AssetGenImage get appIcon01 =>
+      const AssetGenImage('assets/images/AppIcon-01.png');
+
+  /// File path: assets/images/Banque Misr official logo.png
+  AssetGenImage get banqueMisrOfficialLogo =>
+      const AssetGenImage('assets/images/Banque Misr official logo.png');
+
+  /// File path: assets/images/Banque du Caire official logo.png
+  AssetGenImage get banqueDuCaireOfficialLogo =>
+      const AssetGenImage('assets/images/Banque du Caire official logo.png');
+
   /// File path: assets/images/Brand header (diagonal).png
   AssetGenImage get brandHeaderDiagonal =>
       const AssetGenImage('assets/images/Brand header (diagonal).png');
+
+  /// File path: assets/images/CIB official logo.png
+  AssetGenImage get cIBOfficialLogo =>
+      const AssetGenImage('assets/images/CIB official logo.png');
 
   /// File path: assets/images/Glass slab.png
   AssetGenImage get glassSlab =>
       const AssetGenImage('assets/images/Glass slab.png');
 
+  /// File path: assets/images/Lavender ambient light.png
+  AssetGenImage get lavenderAmbientLight =>
+      const AssetGenImage('assets/images/Lavender ambient light.png');
+
   /// File path: assets/images/Logo mark.png
   AssetGenImage get logoMark =>
       const AssetGenImage('assets/images/Logo mark.png');
+
+  /// File path: assets/images/Silver ambient light.png
+  AssetGenImage get silverAmbientLight =>
+      const AssetGenImage('assets/images/Silver ambient light.png');
 
   /// File path: assets/images/Wordmark YNERA.png
   AssetGenImage get wordmarkYNERA =>
       const AssetGenImage('assets/images/Wordmark YNERA.png');
 
+  /// File path: assets/images/nativeSplash-01.png
+  AssetGenImage get nativeSplash01 =>
+      const AssetGenImage('assets/images/nativeSplash-01.png');
+
   /// File path: assets/images/splash background.png
   AssetGenImage get splashBackground =>
       const AssetGenImage('assets/images/splash background.png');
 
+  /// File path: assets/images/surface1.png
+  AssetGenImage get surface1 =>
+      const AssetGenImage('assets/images/surface1.png');
+
   /// List of all assets
   List<AssetGenImage> get values => [
+    appIcon01,
+    banqueMisrOfficialLogo,
+    banqueDuCaireOfficialLogo,
     brandHeaderDiagonal,
+    cIBOfficialLogo,
     glassSlab,
+    lavenderAmbientLight,
     logoMark,
+    silverAmbientLight,
     wordmarkYNERA,
+    nativeSplash01,
     splashBackground,
+    surface1,
   ];
 }
 

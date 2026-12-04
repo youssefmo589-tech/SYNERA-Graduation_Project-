@@ -3,9 +3,9 @@ import 'package:synera_graduation_project/Features/LayoutView/presentation/healt
 import 'package:synera_graduation_project/Features/LayoutView/presentation/homeScreen/HomeScreen.dart';
 import 'package:synera_graduation_project/Features/LayoutView/presentation/insightsScreen/InsightsScreen.dart';
 
-import '../../../core/Theme/AppColors/AppColors.dart';
-import '../../../core/gen/assets.gen.dart';
-import 'analysisScreen/AnalysisScreen.dart';
+import '../../../../core/Theme/AppColors/AppColors.dart';
+import '../../../../core/gen/assets.gen.dart';
+import '../analysisScreen/AnalysisScreen.dart';
 
 class LayoutView extends StatefulWidget {
   const LayoutView({super.key});

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:synera_graduation_project/Features/SignIn/presentation/LoginScreen.dart';
 import 'package:synera_graduation_project/core/SplashScreen/SplashScreen.dart';
 
-import '../../../Features/LayoutView/presentation/LayoutView.dart';
+import '../../../Features/LayoutView/presentation/layoutViewScreen/LayoutView.dart';
 import '../AppRouteName/AppRouteName.dart';
 
 class AppConfig {

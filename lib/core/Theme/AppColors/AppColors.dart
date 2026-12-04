@@ -24,4 +24,10 @@ class AppColors {
     end: Alignment.centerRight,
     colors: [Color(0xD9353A55), Color(0xF2151724)],
   );
+
+  static const Color ContainerBankColor = Color(0xFFF3F4F8);
+
+  static const Color lightgreen = Color(0xFFB6DCCB);
+
+  static const Color containerBorderColor = Color(0xFF454B64);
 }
