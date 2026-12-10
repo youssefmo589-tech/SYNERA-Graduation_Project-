@@ -1,5 +1,6 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
+import 'package:synera_graduation_project/Custome_Widgets/animatedContainer.dart';
 
 import '../../../../core/Theme/AppColors/AppColors.dart';
 import '../../../../core/gen/assets.gen.dart';
@@ -414,61 +415,123 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                                 style: theme.titleLarge?.copyWith(
                                     color: AppColors.lightgrey, fontSize: 10),),
                               SizedBox(height: 19,),
-                              Stack(
-                                children: [
-                                  Column(
-                                    spacing: 32,
-                                    children: [
-                                      Row(
-                                        children: [
-                                          Text("24k",
-                                            style: theme.titleSmall?.copyWith(
-                                                color: AppColors.lightgrey,
-                                                fontSize: 10),),
-                                          Expanded(child: Divider(indent: 20,
-                                            endIndent: 20,
-                                            color: AppColors
-                                                .containerBorderColor,
-                                            thickness: 1,
-                                            height: 1,)),
+                              SizedBox(
+                                height: 140,
+                                width: double.infinity,
+                                child: Stack(
+                                  children: [
+                                    Column(
+                                      spacing: 32,
+                                      children: [
+                                        Row(
+                                          children: [
+                                            Text("24k",
+                                              style: theme.titleSmall?.copyWith(
+                                                  color: AppColors.lightgrey,
+                                                  fontSize: 10),),
+                                            Expanded(child: Divider(indent: 20,
+                                              endIndent: 20,
+                                              color: AppColors
+                                                  .containerBorderColor,
+                                              thickness: 1,
+                                              height: 1,)),
 
-                                        ],
+                                          ],
+                                        ),
+                                        Row(
+                                          children: [
+                                            Text("18k",
+                                              style: theme.titleSmall?.copyWith(
+                                                  color: AppColors.lightgrey,
+                                                  fontSize: 10),),
+                                            Expanded(child: Divider(indent: 20,
+                                              endIndent: 20,
+                                              color: AppColors
+                                                  .containerBorderColor,
+                                              thickness: 1,
+                                              height: 1,)),
+
+                                          ],
+                                        ),
+                                        Row(
+                                          children: [
+                                            Text("12k",
+                                              style: theme.titleSmall?.copyWith(
+                                                  color: AppColors.lightgrey,
+                                                  fontSize: 10),),
+                                            Expanded(child: Divider(indent: 20,
+                                              endIndent: 20,
+                                              color: AppColors
+                                                  .containerBorderColor,
+                                              thickness: 1,
+                                              height: 1,)),
+
+                                          ],
+                                        ),
+
+                                      ],
+                                    ),
+
+                                    Positioned(
+                                      left: 65,
+                                      right: 20,
+                                      top: 0,
+                                      bottom: 0,
+                                      child: Row(
+                                        crossAxisAlignment: CrossAxisAlignment
+                                            .end,
+                                        mainAxisAlignment: MainAxisAlignment
+                                            .spaceAround,
+                                        children: List.generate(6, (index) {
+                                          final values = [
+                                            22.0,
+                                            20.0,
+                                            21.7,
+                                            19.5,
+                                            20.8,
+                                            18.5
+                                          ];
+                                          final months = [
+                                            'jun',
+                                            'jul',
+                                            'aug',
+                                            'sep',
+                                            'oct',
+                                            'nov'
+                                          ];
+
+                                          double barHeight = ((values[index] -
+                                              12) / 12) * 140;
+
+                                          return Column(
+                                            mainAxisAlignment: MainAxisAlignment
+                                                .end,
+                                            children: [
+                                              AniContainer(
+                                                values: values,
+                                                barHeight: barHeight,
+                                              ),
+                                              const SizedBox(height: 5),
+                                              Text(
+                                                months[index],
+                                                style: theme.titleSmall
+                                                    ?.copyWith(
+                                                  color: AppColors.lightgrey,
+                                                  fontSize: 10,
+                                                ),
+                                              ),
+                                            ],
+                                          );
+                                        }),
                                       ),
-                                      Row(
-                                        children: [
-                                          Text("18k",
-                                            style: theme.titleSmall?.copyWith(
-                                                color: AppColors.lightgrey,
-                                                fontSize: 10),),
-                                          Expanded(child: Divider(indent: 20,
-                                            endIndent: 20,
-                                            color: AppColors
-                                                .containerBorderColor,
-                                            thickness: 1,
-                                            height: 1,)),
+                                    ),
 
-                                        ],
-                                      ),
-                                      Row(
-                                        children: [
-                                          Text("12k",
-                                            style: theme.titleSmall?.copyWith(
-                                                color: AppColors.lightgrey,
-                                                fontSize: 10),),
-                                          Expanded(child: Divider(indent: 20,
-                                            endIndent: 20,
-                                            color: AppColors
-                                                .containerBorderColor,
-                                            thickness: 1,
-                                            height: 1,)),
 
-                                        ],
-                                      ),
+                                  ],
+                                ),
+                              ),
 
-                                    ],
-                                  )
-                                ],
-                              )
+
 
 
                             ],
