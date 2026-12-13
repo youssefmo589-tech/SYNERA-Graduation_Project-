@@ -188,6 +188,7 @@ class _HealthscreenState extends State<Healthscreen> {
                           child: Padding(
                             padding: const EdgeInsets.all(18),
                             child: Column(
+                              spacing: 8,
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
 
@@ -200,150 +201,190 @@ class _HealthscreenState extends State<Healthscreen> {
                                 ,
                                 SizedBox(height: 14,),
 
-                                Container(
-                                  constraints: BoxConstraints(
-                                      maxWidth: MediaQuery
-                                          .of(context)
-                                          .size
-                                          .width * 0.7
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: Colors.transparent,
+                                Column(
 
-                                  ),
-                                  child: Column(
-                                    children: [
-                                      Column(
-                                        spacing: 9,
-                                        children: [
-                                          Row(children: [
-                                            Text("Savings rate",
-                                              style: theme.titleLarge?.copyWith(
-                                                  color: AppColors.white,
-                                                  fontSize: 11),),
-                                            Spacer(),
-                                            Text("24%",
-                                              style: theme.titleLarge?.copyWith(
-                                                  color: AppColors.white,
-                                                  fontSize: 11),),
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      mainAxisAlignment: MainAxisAlignment
+                                          .spaceBetween,
+                                      children: [
+                                        Text("Savings rate",
+                                          style: theme.titleLarge?.copyWith(
+                                            color: AppColors.white,
+                                            fontSize: 11,),),
+                                        Text("24%",
+                                          style: theme.titleLarge?.copyWith(
+                                            color: Color(0xFFC9D1F0),
+                                            fontSize: 11,),),
 
-                                          ],),
-                                          LinearProgressIndicator(
-                                            value: 0.24,
-                                            backgroundColor: AppColors
-                                                .lightblue,
-                                            valueColor: AlwaysStoppedAnimation<
-                                                Color>(AppColors.grey),
-                                            borderRadius: BorderRadius.circular(
-                                                3),
+                                      ],),
+                                    SizedBox(height: 9,),
+                                    Container(
+                                      color: Colors.transparent,
+                                      constraints: BoxConstraints(
+                                        maxWidth: MediaQuery
+                                            .of(context)
+                                            .size
+                                            .width * 0.7,
 
-                                          ),
-                                        ],
                                       ),
-
-                                      SizedBox(height: 10,),
-
-
-                                      Column(
-                                        spacing: 9,
-                                        children: [
-                                          Row(children: [
-                                            Text("Debt-to-income",
-                                              style: theme.titleLarge?.copyWith(
-                                                  color: AppColors.white,
-                                                  fontSize: 11),),
-                                            Spacer(),
-                                            Text("28%",
-                                              style: theme.titleLarge?.copyWith(
-                                                  color: AppColors.white,
-                                                  fontSize: 11),),
-
-                                          ],),
-                                          LinearProgressIndicator(
-                                            value: 0.28,
-                                            backgroundColor: AppColors
-                                                .lightblue,
-                                            valueColor: AlwaysStoppedAnimation<
-                                                Color>(AppColors.grey),
-                                            borderRadius: BorderRadius.circular(
-                                                3),
-
-                                          ),
-                                        ],
+                                      child: LinearProgressIndicator(
+                                        value: 0.24,
+                                        backgroundColor: AppColors.lightblue,
+                                        valueColor: AlwaysStoppedAnimation<
+                                            Color>(
+                                            AppColors.grey),
+                                        borderRadius: BorderRadius.circular(3),
                                       ),
+                                    ),
+                                    SizedBox(height: 4,),
+                                    Text("Target ≥ 20%",
+                                      style: theme.titleSmall?.copyWith(
+                                        color: AppColors.lightgrey,),)
+                                  ],
+                                ),
 
-                                      SizedBox(height: 10,),
+                                Column(
 
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      mainAxisAlignment: MainAxisAlignment
+                                          .spaceBetween,
+                                      children: [
+                                        Text("Debt-to-income",
+                                          style: theme.titleLarge?.copyWith(
+                                            color: AppColors.white,
+                                            fontSize: 11,),),
+                                        Text("28%",
+                                          style: theme.titleLarge?.copyWith(
+                                            color: Color(0xFFB6DCCB),
+                                            fontSize: 11,),),
 
-                                      Column(
-                                        spacing: 9,
-                                        children: [
-                                          Row(children: [
-                                            Text("Income stability",
-                                              style: theme.titleLarge?.copyWith(
-                                                  color: AppColors.white,
-                                                  fontSize: 11),),
-                                            Spacer(),
-                                            Text("High%",
-                                              style: theme.titleLarge?.copyWith(
-                                                  color: AppColors.white,
-                                                  fontSize: 11),),
+                                      ],),
+                                    SizedBox(height: 9,),
+                                    Container(
+                                      color: Colors.transparent,
+                                      constraints: BoxConstraints(
+                                        maxWidth: MediaQuery
+                                            .of(context)
+                                            .size
+                                            .width * 0.7,
 
-                                          ],),
-                                          LinearProgressIndicator(
-                                            value: 0.90,
-                                            backgroundColor: AppColors
-                                                .lightblue,
-                                            valueColor: AlwaysStoppedAnimation<
-                                                Color>(AppColors.grey),
-                                            borderRadius: BorderRadius.circular(
-                                                3),
-
-                                          ),
-                                        ],
                                       ),
+                                      child: LinearProgressIndicator(
+                                        value: 0.28,
+                                        backgroundColor: AppColors.lightblue,
+                                        valueColor: AlwaysStoppedAnimation<
+                                            Color>(
+                                            Color(0xFFB6DCCB)),
+                                        borderRadius: BorderRadius.circular(3),
+                                      ),
+                                    ),
+                                    SizedBox(height: 4,),
+                                    Text("Target < 35%",
+                                      style: theme.titleSmall?.copyWith(
+                                        color: AppColors.lightgrey,),)
+                                  ],
+                                ),
 
-                                      SizedBox(height: 10,),
+                                Column(
+
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      mainAxisAlignment: MainAxisAlignment
+                                          .spaceBetween,
+                                      children: [
+                                        Text("Income stability",
+                                          style: theme.titleLarge?.copyWith(
+                                            color: AppColors.white,
+                                            fontSize: 11,),),
+                                        Text("High",
+                                          style: theme.titleLarge?.copyWith(
+                                            color: Color(0xFFC9D1F0),
+                                            fontSize: 11,),),
+
+                                      ],),
+                                    SizedBox(height: 9,),
+                                    Container(
+                                      color: Colors.transparent,
+                                      constraints: BoxConstraints(
+                                        maxWidth: MediaQuery
+                                            .of(context)
+                                            .size
+                                            .width * 0.7,
+
+                                      ),
+                                      child: LinearProgressIndicator(
+                                        value: 0.90,
+                                        backgroundColor: AppColors.lightblue,
+                                        valueColor: AlwaysStoppedAnimation<
+                                            Color>(
+                                            AppColors.grey),
+                                        borderRadius: BorderRadius.circular(3),
+                                      ),
+                                    ),
+                                    SizedBox(height: 4,),
+                                    Text("6 regular salary deposits",
+                                      style: theme.titleSmall?.copyWith(
+                                        color: AppColors.lightgrey,),)
+                                  ],
+                                ),
 
 
-                                      Column(
-                                        spacing: 9,
-                                        children: [
-                                          Row(children: [
-                                            Text("Emergency fund",
-                                              style: theme.titleLarge?.copyWith(
-                                                  color: AppColors.white,
-                                                  fontSize: 11),),
-                                            Spacer(),
-                                            Text("1.8 months",
-                                              style: theme.titleLarge?.copyWith(
-                                                  color: AppColors.white,
-                                                  fontSize: 11),),
+                                Column(
 
-                                          ],),
-                                          LinearProgressIndicator(
-                                            value: 0.78,
-                                            backgroundColor: AppColors
-                                                .lightblue,
-                                            valueColor: AlwaysStoppedAnimation<
-                                                Color>(AppColors.grey),
-                                            borderRadius: BorderRadius.circular(
-                                                3),
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      mainAxisAlignment: MainAxisAlignment
+                                          .spaceBetween,
+                                      children: [
+                                        Text("Emergency fund",
+                                          style: theme.titleLarge?.copyWith(
+                                            color: AppColors.white,
+                                            fontSize: 11,),),
+                                        Text("1.8 months",
+                                          style: theme.titleLarge?.copyWith(
+                                            color: Color(0xFFD6BF95),
+                                            fontSize: 11,),),
 
-                                          ),
-                                        ],
-                                      )
+                                      ],),
+                                    SizedBox(height: 9,),
+                                    Container(
+                                      color: Colors.transparent,
+                                      constraints: BoxConstraints(
+                                        maxWidth: MediaQuery
+                                            .of(context)
+                                            .size
+                                            .width * 0.7,
 
-                                    ],
-
-                                  ),
+                                      ),
+                                      child: LinearProgressIndicator(
+                                        value: 0.24,
+                                        backgroundColor: AppColors.lightblue,
+                                        valueColor: AlwaysStoppedAnimation<
+                                            Color>(
+                                            Color(0xFFD6BF95)),
+                                        borderRadius: BorderRadius.circular(3),
+                                      ),
+                                    ),
+                                    SizedBox(height: 4,),
+                                    Text("Target 3–6 months",
+                                      style: theme.titleSmall?.copyWith(
+                                        color: AppColors.lightgrey,),)
+                                  ],
                                 )
+
 
                               ],),
                           ),
 
 
                         ),
+
 
                         Container(
                           width: double.infinity,
