@@ -12,4 +12,6 @@ class AppRouteName {
   static const String Health = 'Health';
 
   static const String Insights = 'Insights';
+
+  static const String LoanRecommendationPage = 'LoanRecommendationPage';
 }

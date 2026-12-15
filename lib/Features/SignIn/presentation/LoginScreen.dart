@@ -30,8 +30,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
 
     return Scaffold(
-        body: SafeArea(
-          child: Stack(
+      body: Stack(
             children: [
               Image.asset(
                 Assets.images.glassSlab.path,
@@ -40,309 +39,320 @@ class _LoginScreenState extends State<LoginScreen> {
                 height: double.infinity,
               ),
               SingleChildScrollView(
-                child: Column(
-                  children: [
-                    Container(
-                      width: double.infinity,
-                      height: MediaQuery
-                          .of(context)
-                          .size
-                          .height * 0.30,
-                      decoration: BoxDecoration(
-                          image: DecorationImage(image: AssetImage(
-                              Assets.images.brandHeaderDiagonal.path),
-                              fit: BoxFit.cover)
+                child: SafeArea(
+                  child: Column(
+                    children: [
+                      Container(
+                        width: double.infinity,
+                        height: MediaQuery
+                            .of(context)
+                            .size
+                            .height * 0.30,
+                        decoration: BoxDecoration(
+                            image: DecorationImage(image: AssetImage(
+                                Assets.images.brandHeaderDiagonal.path),
+                                fit: BoxFit.cover)
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 24, vertical: 39),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                spacing: 8,
+                                children: [
+
+                                  Assets.images.logoMark.image(width: 46,
+                                      height: 51),
+                                  Assets.images.wordmarkYNERA.image(width: 192,
+                                      height: 28)
+
+                                ],
+                              ),
+
+
+                              Expanded(child: TitleWidget(flex: 3,
+                                title1: "Collective Intelligence.",
+                                title2: "Individualized Finance.",))
+
+
+                            ],
+                          ),
+                        ),
                       ),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 24, vertical: 39),
+
+                      SizedBox(height: 16,),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 24),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              spacing: 8,
-                              children: [
+                            Align(
+                                alignment: Alignment.centerLeft,
+                                child: Text("Welcome back",
+                                    style: theme.titleLarge?.copyWith(
+                                        color: AppColors.white))),
+                            SizedBox(height: 8,),
+                            Container(
+                              height: 3,
+                              width: 44,
+                              decoration: BoxDecoration(
+                                  gradient: LinearGradient(
+                                      begin: Alignment.centerLeft,
+                                      end: Alignment.centerRight,
+                                      colors: [
 
-                                Assets.images.logoMark.image(width: 46,
-                                    height: 51),
-                                Assets.images.wordmarkYNERA.image(width: 192,
-                                    height: 28)
+                                        AppColors.white,
+                                        AppColors.lightblue,
 
-                              ],
+
+                                      ])
+                              ),
+                            ),
+                            SizedBox(height: 16,),
+                            Text(
+                              "Log in to see your financial health and the loans that fit you.",
+                              style: theme.titleSmall?.copyWith(
+                                  color: AppColors.grey),),
+
+                            SizedBox(height: 20,),
+                            Text("Email", style: theme.titleMedium?.copyWith(
+                                color: AppColors.lightgrey),),
+                            SizedBox(height: 16,),
+
+                            Form(
+                              key: _formKey,
+                              child: Column(
+                                children: [
+
+                                  TextFieldWidget(
+                                      title: "your.email@example.com",
+                                      prefixicon: Padding(
+                                        padding: const EdgeInsets.only(
+                                            right: 10),
+                                        child: Assets.icons.email.svg(
+                                            width: 18, height: 18),
+                                      ),
+                                      controller: emailcontroller,
+                                      validator: (value) {
+                                        if (value == null || value.isEmpty) {
+                                          return "please enter your email";
+                                        }
+                                        if (!RegExp(
+                                            r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$')
+                                            .hasMatch(value)) {
+                                          return "please enter a valid email";
+                                        }
+                                        return null;
+                                      }),
+                                  SizedBox(height: 20,),
+                                  Align(
+                                    alignment: Alignment.centerLeft,
+                                    child: Text("Password",
+                                      style: theme.titleMedium?.copyWith(
+                                          color: AppColors.lightgrey),),
+                                  ),
+                                  SizedBox(height: 16,),
+                                  TextFieldWidget(
+                                      controller: passwordcontroller,
+                                      title: "Enter your password",
+                                      obscureText: ishidden,
+                                      suffixicon: GestureDetector(
+                                          onTap: () {
+                                            setState(() {
+                                              ishidden = !ishidden;
+                                            });
+                                          },
+                                          child: Icon(ishidden ? Icons
+                                              .visibility_off_outlined : Icons
+                                              .visibility_outlined,
+                                              color: AppColors
+                                                  .lightblue)),
+                                      prefixicon: Padding(
+                                        padding: const EdgeInsets.only(
+                                            right: 10),
+                                        child: Assets.icons.lock.svg(
+                                            width: 18, height: 18),
+                                      ),
+                                      validator: (value) {
+                                        if (value == null || value.isEmpty) {
+                                          return "please enter your password";
+                                        }
+                                        if (value.length < 8) {
+                                          return "password must be at least 8 characters";
+                                        }
+                                        if (!RegExp(
+                                            r'^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#\$&*~]).{8,}$')
+                                            .hasMatch(value)) {
+                                          return "password must contain at least one uppercase letter, one lowercase letter, one number, and one special character";
+                                        }
+                                      }),
+
+                                ],
+                              ),
                             ),
 
+                            SizedBox(height: 20,),
+                            GestureDetector(
+                                onTap: () {
+                                  // if(_formKey.currentState!.validate())
+                                  //   {
+                                  //
+                                  //   }
 
-                            Expanded(child: TitleWidget(flex: 3,
-                              title1: "Collective Intelligence.",
-                              title2: "Individualized Finance.",))
+                                  Navigator.pushNamedAndRemoveUntil(
+                                      context, AppRouteName.LayoutView, (
+                                      route) => false);
+                                },
+                                child: ButtonWidget(
+                                    title: "Log in",
+                                    height: 52,
+                                    islogin: true)),
+
+                            SizedBox(height: 20,),
+
+
+                            TitleWidget(flex: 2, title1: "Or Continue with"),
+
+                            SizedBox(height: 12,),
+
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              spacing: 12,
+                              children: [
+                                Expanded(
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(24),
+                                    child: BackdropFilter(
+                                      filter: ImageFilter.blur(
+                                        sigmaX: 15,
+                                        sigmaY: 15,
+                                      ),
+                                      child: Container(
+                                        decoration: BoxDecoration(
+                                            color: AppColors.glass,
+                                            borderRadius: BorderRadius.circular(
+                                                24),
+                                            border: Border.all(
+                                                color: AppColors.white,
+                                                width: 1)
+
+                                        ),
+                                        child: Center(
+                                          child: Padding(
+                                            padding: const EdgeInsets.all(13),
+                                            child: GestureDetector(
+                                              onTap: () {
+
+
+                                              },
+                                              child: Row(
+                                                mainAxisAlignment: MainAxisAlignment
+                                                    .center,
+                                                spacing: 10,
+                                                children: [
+                                                  Assets.icons.gogle.svg(
+                                                      width: 17, height: 17),
+                                                  Text("Google",
+                                                      style: theme.titleMedium
+                                                          ?.copyWith(
+                                                          color: AppColors
+                                                              .white,
+                                                          fontSize: 15,
+                                                          fontWeight: FontWeight
+                                                              .w500))
+
+
+                                                ],
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+
+                                      ),
+
+
+                                    ),
+
+
+                                  ),
+                                ),
+
+
+                                Expanded(
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(24),
+                                    child: BackdropFilter(
+                                      filter: ImageFilter.blur(
+                                        sigmaX: 15,
+                                        sigmaY: 15,
+                                      ),
+                                      child: Container(
+                                        decoration: BoxDecoration(
+                                            color: AppColors.glass,
+                                            borderRadius: BorderRadius.circular(
+                                                24),
+                                            border: Border.all(
+                                                color: AppColors.white,
+                                                width: 1)
+
+                                        ),
+                                        child: Center(
+                                          child: Padding(
+                                            padding: const EdgeInsets.all(13),
+                                            child: GestureDetector(
+                                              onTap: () {
+
+
+                                              },
+                                              child: Row(
+                                                mainAxisAlignment: MainAxisAlignment
+                                                    .center,
+                                                spacing: 10,
+                                                children: [
+                                                  Assets.icons.apple.svg(
+                                                      width: 19, height: 19),
+                                                  Text("Apple",
+                                                      style: theme.titleMedium
+                                                          ?.copyWith(
+                                                          color: AppColors
+                                                              .white,
+                                                          fontSize: 15,
+                                                          fontWeight: FontWeight
+                                                              .w500))
+
+
+                                                ],
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+
+                                      ),
+
+
+                                    ),
+
+
+                                  ),
+                                ),
+                              ],
+                            )
 
 
                           ],
+
                         ),
-                      ),
-                    ),
-
-                    SizedBox(height: 16,),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 24),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Align(
-                              alignment: Alignment.centerLeft,
-                              child: Text("Welcome back",
-                                  style: theme.titleLarge?.copyWith(
-                                      color: AppColors.white))),
-                          SizedBox(height: 8,),
-                          Container(
-                            height: 3,
-                            width: 44,
-                            decoration: BoxDecoration(
-                                gradient: LinearGradient(
-                                    begin: Alignment.centerLeft,
-                                    end: Alignment.centerRight,
-                                    colors: [
-
-                                      AppColors.white,
-                                      AppColors.lightblue,
-
-
-                                    ])
-                            ),
-                          ),
-                          SizedBox(height: 16,),
-                          Text(
-                            "Log in to see your financial health and the loans that fit you.",
-                            style: theme.titleSmall?.copyWith(
-                                color: AppColors.grey),),
-
-                          SizedBox(height: 20,),
-                          Text("Email", style: theme.titleMedium?.copyWith(
-                              color: AppColors.lightgrey),),
-                          SizedBox(height: 16,),
-
-                          Form(
-                            key: _formKey,
-                            child: Column(
-                              children: [
-
-                                TextFieldWidget(title: "your.email@example.com",
-                                    prefixicon: Padding(
-                                      padding: const EdgeInsets.only(right: 10),
-                                      child: Assets.icons.email.svg(
-                                          width: 18, height: 18),
-                                    ),
-                                    controller: emailcontroller,
-                                    validator: (value) {
-                                      if (value == null || value.isEmpty) {
-                                        return "please enter your email";
-                                      }
-                                      if (!RegExp(
-                                          r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$')
-                                          .hasMatch(value)) {
-                                        return "please enter a valid email";
-                                      }
-                                      return null;
-                                    }),
-                                SizedBox(height: 20,),
-                                Align(
-                                  alignment: Alignment.centerLeft,
-                                  child: Text("Password",
-                                    style: theme.titleMedium?.copyWith(
-                                        color: AppColors.lightgrey),),
-                                ),
-                                SizedBox(height: 16,),
-                                TextFieldWidget(
-                                    controller: passwordcontroller,
-                                    title: "Enter your password",
-                                    obscureText: ishidden,
-                                    suffixicon: GestureDetector(
-                                        onTap: () {
-                                          setState(() {
-                                            ishidden = !ishidden;
-                                          });
-                                        },
-                                        child: Icon(ishidden ? Icons
-                                            .visibility_off_outlined : Icons
-                                            .visibility_outlined,
-                                            color: AppColors
-                                                .lightblue)),
-                                    prefixicon: Padding(
-                                      padding: const EdgeInsets.only(right: 10),
-                                      child: Assets.icons.lock.svg(
-                                          width: 18, height: 18),
-                                    ),
-                                    validator: (value) {
-                                      if (value == null || value.isEmpty) {
-                                        return "please enter your password";
-                                      }
-                                      if (value.length < 8) {
-                                        return "password must be at least 8 characters";
-                                      }
-                                      if (!RegExp(
-                                          r'^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#\$&*~]).{8,}$')
-                                          .hasMatch(value)) {
-                                        return "password must contain at least one uppercase letter, one lowercase letter, one number, and one special character";
-                                      }
-                                    }),
-
-                              ],
-                            ),
-                          ),
-
-                          SizedBox(height: 20,),
-                          GestureDetector(
-                              onTap: () {
-                                // if(_formKey.currentState!.validate())
-                                //   {
-                                //
-                                //   }
-
-                                Navigator.pushNamedAndRemoveUntil(
-                                    context, AppRouteName.LayoutView, (
-                                    route) => false);
-                              },
-                              child: ButtonWidget(
-                                  title: "Log in", height: 52, islogin: true)),
-
-                          SizedBox(height: 20,),
-
-
-                          TitleWidget(flex: 2, title1: "Or Continue with"),
-
-                          SizedBox(height: 12,),
-
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            spacing: 12,
-                            children: [
-                              Expanded(
-                                child: ClipRRect(
-                                  borderRadius: BorderRadius.circular(24),
-                                  child: BackdropFilter(
-                                    filter: ImageFilter.blur(
-                                      sigmaX: 15,
-                                      sigmaY: 15,
-                                    ),
-                                    child: Container(
-                                      decoration: BoxDecoration(
-                                          color: AppColors.glass,
-                                          borderRadius: BorderRadius.circular(
-                                              24),
-                                          border: Border.all(
-                                              color: AppColors.white, width: 1)
-
-                                      ),
-                                      child: Center(
-                                        child: Padding(
-                                          padding: const EdgeInsets.all(13),
-                                          child: GestureDetector(
-                                            onTap: () {
-
-
-                                            },
-                                            child: Row(
-                                              mainAxisAlignment: MainAxisAlignment
-                                                  .center,
-                                              spacing: 10,
-                                              children: [
-                                                Assets.icons.gogle.svg(
-                                                    width: 17, height: 17),
-                                                Text("Google",
-                                                    style: theme.titleMedium
-                                                        ?.copyWith(
-                                                        color: AppColors.white,
-                                                        fontSize: 15,
-                                                        fontWeight: FontWeight
-                                                            .w500))
-
-
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-
-                                    ),
-
-
-                                  ),
-
-
-                                ),
-                              ),
-
-
-                              Expanded(
-                                child: ClipRRect(
-                                  borderRadius: BorderRadius.circular(24),
-                                  child: BackdropFilter(
-                                    filter: ImageFilter.blur(
-                                      sigmaX: 15,
-                                      sigmaY: 15,
-                                    ),
-                                    child: Container(
-                                      decoration: BoxDecoration(
-                                          color: AppColors.glass,
-                                          borderRadius: BorderRadius.circular(
-                                              24),
-                                          border: Border.all(
-                                              color: AppColors.white, width: 1)
-
-                                      ),
-                                      child: Center(
-                                        child: Padding(
-                                          padding: const EdgeInsets.all(13),
-                                          child: GestureDetector(
-                                            onTap: () {
-
-
-                                            },
-                                            child: Row(
-                                              mainAxisAlignment: MainAxisAlignment
-                                                  .center,
-                                              spacing: 10,
-                                              children: [
-                                                Assets.icons.apple.svg(
-                                                    width: 19, height: 19),
-                                                Text("Apple",
-                                                    style: theme.titleMedium
-                                                        ?.copyWith(
-                                                        color: AppColors.white,
-                                                        fontSize: 15,
-                                                        fontWeight: FontWeight
-                                                            .w500))
-
-
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-
-                                    ),
-
-
-                                  ),
-
-
-                                ),
-                              ),
-                            ],
-                          )
-
-
-                        ],
-
-                      ),
-                    )
-                  ],
+                      )
+                    ],
+                  ),
                 ),
               )
             ],
           ),
-        )
+
     );
   }
 }

@@ -5,6 +5,11 @@ import '../AppColors/AppColors.dart';
 class AppThemeManager {
 
   static ThemeData theme = ThemeData(
+      useMaterial3: true,
+      colorScheme: ColorScheme.fromSeed(seedColor: AppColors.black,
+          brightness: Brightness.dark,
+          surface: AppColors.black
+      ),
       scaffoldBackgroundColor: AppColors.black,
       fontFamily: "Manrope",
 

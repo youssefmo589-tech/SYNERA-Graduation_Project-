@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:synera_graduation_project/Custome_Widgets/ButtonWidget.dart';
 import 'package:synera_graduation_project/Custome_Widgets/ISIContainerWidget.dart';
+import 'package:synera_graduation_project/core/AppRoutes/AppRouteName/AppRouteName.dart';
 
 import '../../../../Custome_Widgets/BankContainerWidget.dart';
+import '../../../../Custome_Widgets/HeaderWidget.dart';
 import '../../../../core/Theme/AppColors/AppColors.dart';
 import '../../../../core/gen/assets.gen.dart';
 
@@ -51,35 +54,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(
-                        children: [
-                          Assets.images.logoMark.image(width: 23.67053985595703,
-                              height: 26.644237518310547),
-                          SizedBox(width: 6,),
-                          Assets.images.wordmarkYNERA.image(
-                              width: 111.83999633789062,
-                              height: 16.31999969482422),
-                          Spacer(),
-                          Container(
-                            decoration: BoxDecoration(
-                              color: AppColors.ContainerBankColor,
-                              borderRadius: BorderRadius.circular(9),
+                      HeaderWidget(),
 
-                            ),
-                            child: Padding(
-                                padding: const EdgeInsets.all(6),
-                                child: Assets.images.cIBOfficialLogo.image(
-                                    width: 38, height: 15.231667518615723)),
-
-
-                          ),
-
-                          SizedBox(width: 30,),
-
-                          Assets.icons.notificationicon.svg(),
-
-                        ],
-                      ),
 
 
                       SizedBox(height: 20,),
@@ -343,9 +319,15 @@ class _HomeScreenState extends State<HomeScreen> {
                                     textAlign: TextAlign.start,),
                                   SizedBox(height: 16,),
 
-                                  ButtonWidget(
-                                      title: "Explore loan recommendations",
-                                      height: 40)
+                                  Bounceable(
+                                    onTap: () {
+                                      Navigator.pushNamed(context,
+                                          AppRouteName.LoanRecommendationPage);
+                                    },
+                                    child: ButtonWidget(
+                                        title: "Explore loan recommendations",
+                                        height: 40),
+                                  )
 
 
                                 ],
@@ -371,13 +353,15 @@ class _HomeScreenState extends State<HomeScreen> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Expanded(child: BankContainerWidget(
-                              image: "assets/images/CIB official logo.png")),
+                              image: Assets.images.cIBOfficialLogo.path)),
                           Expanded(child: BankContainerWidget(
-                              image: "assets/images/surface1.png")),
+                              image: Assets.images.surface1.path)),
                           Expanded(child: BankContainerWidget(
-                              image: "assets/images/Banque Misr official logo.png")),
+                              image: Assets.images.banqueMisrOfficialLogo
+                                  .path)),
                           Expanded(child: BankContainerWidget(
-                              image: "assets/images/Banque du Caire official logo.png")),
+                              image: Assets.images.banqueDuCaireOfficialLogo
+                                  .path)),
 
 
                         ],

@@ -1,5 +1,6 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
+import 'package:synera_graduation_project/Custome_Widgets/HeaderWidget.dart';
 import 'package:synera_graduation_project/Custome_Widgets/animatedContainer.dart';
 
 import '../../../../core/Theme/AppColors/AppColors.dart';
@@ -35,35 +36,8 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    children: [
-                      Assets.images.logoMark.image(width: 23.67053985595703,
-                          height: 26.644237518310547),
-                      SizedBox(width: 6,),
-                      Assets.images.wordmarkYNERA.image(
-                          width: 111.83999633789062,
-                          height: 16.31999969482422),
-                      Spacer(),
-                      Container(
-                        decoration: BoxDecoration(
-                          color: AppColors.ContainerBankColor,
-                          borderRadius: BorderRadius.circular(9),
 
-                        ),
-                        child: Padding(
-                            padding: const EdgeInsets.all(6),
-                            child: Assets.images.cIBOfficialLogo.image(
-                                width: 38, height: 15.231667518615723)),
-
-
-                      ),
-
-                      SizedBox(width: 30,),
-
-                      Assets.icons.notificationicon.svg(),
-
-                    ],
-                  ),
+                  HeaderWidget(),
 
                   SizedBox(height: 20,),
 
@@ -134,7 +108,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                                 children: [
                                   Text("EGP 19,000",
                                     style: theme.titleLarge?.copyWith(
-                                        color: AppColors.lightgrey,
+                                        color: AppColors.white,
                                         fontSize: 27),),
                                   Text("↓ 9.5% vs Oct",
                                     style: theme.titleLarge?.copyWith(
