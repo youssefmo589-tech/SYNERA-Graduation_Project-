@@ -1,166 +1,122 @@
 # Synera
 
-Synera is a Flutter mobile application prototype for a personalized finance experience. The current
-codebase presents a branded splash screen, a login interface, and a sample financial dashboard with
-navigation to Analysis, Health, and Insights sections.
+Synera is a Flutter mobile app prototype for a personalized finance experience. It presents a sample
+financial dashboard, spending analysis, financial health information, insights, and illustrative
+loan recommendations in a branded interface.
 
-> **Current status:** The app is a front-end prototype. Dashboard figures and recommendations are
-> hard-coded illustrative content. There is no connected financial data, backend, or working
-> authentication flow.
+> **Project status:** This is a UI prototype. The financial figures, charts, profile information,
+> and loan matches are hard-coded examples. The app does not connect to banks or calculate
+> recommendations from user data.
 
-## Purpose
+## Features
 
-The project explores how a user might view a financial profile, savings and debt indicators, a
-financial health summary, and a loan recommendation in one interface. It provides a UI foundation;
-it does not currently calculate those values or connect to financial institutions.
+- Animated, branded splash screen that routes to the login screen after four seconds.
+- Login form UI with local email and password validators, password visibility toggle, and
+  Google/Apple buttons. The current Log in action opens the main app without validating the form or
+  authenticating; social sign-in buttons have no actions.
+- Home dashboard with illustrative income, savings, debt-to-income, financial health, insight, and
+  loan summary cards.
+- Financial analysis screen with sample spending totals, category breakdown, and charts.
+- Financial health and insights screens with static informational content.
+- Loan recommendations screen with sample offers for CIB, Banque Misr, NBE, and Banque du Caire.
+  Bank tabs update their selected appearance; the displayed offers remain the same.
+- Bottom navigation between Home, Analysis, Health, and Insights, plus navigation from Home to loan
+  recommendations.
+- Dark theme, custom reusable widgets, bundled SVG icons, images, and Manrope/Poppins fonts.
 
-## Key Features
+## Technologies & Packages
 
-- Branded splash screen with a four-second progress animation, followed by the login screen.
-- Login form interface with email-format and password-strength validation helpers.
-- Password visibility toggle.
-- Sample dashboard with income, savings, debt-to-income, health summary, insight copy, and loan
-  recommendation cards.
-- Four-item bottom navigation for Home, Analysis, Health, and Insights.
-- Custom visual styling, SVG icons, image assets, and Manrope/Poppins fonts.
+- **Flutter / Dart** — UI framework; Dart SDK constraint is `^3.12.2`.
+- **Material** and **Cupertino** widgets — Flutter UI components.
+- **`flutter_svg`** — SVG asset rendering.
+- **`fl_chart`** — charts used on the financial analysis screen.
+- **`flutter_bounceable`** — tap animation on the loan recommendations action.
+- **`flutter_test`** — Flutter test support; the included test is still the generated counter
+  example and does not match the app.
+- **`build_runner`**, **`flutter_gen_runner`** — asset/font code generation tooling.
+- **`flutter_lints`** — Dart/Flutter lint rules.
+- **`flutter_launcher_icons`**, **`flutter_native_splash`** — launcher icon and native splash
+  configuration.
 
-The login button currently navigates to the dashboard directly; form submission is not wired to an
-authentication service. Google and Apple buttons are visual controls without implemented actions.
-Analysis, Health, and Insights currently display placeholder screens.
+## Architecture & Project Structure
 
-## Screens and Modules
-
-| Screen/module  | Current implementation                                                                                                                                                         |
-|----------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Splash         | Brand assets and animated progress indicator; routes to Login when the animation completes.                                                                                    |
-| Login          | Email/password fields, local validators, password visibility toggle, and decorative Google/Apple options. Login navigation currently skips form validation and authentication. |
-| Home           | Static sample financial dashboard, including EGP figures, health summary, savings insight, loan card, and bank logos.                                                          |
-| Analysis       | Placeholder screen.                                                                                                                                                            |
-| Health         | Placeholder screen.                                                                                                                                                            |
-| Insights       | Placeholder screen.                                                                                                                                                            |
-| Shared widgets | Reusable title, text-field, button, bank-logo, and information-card widgets.                                                                                                   |
-
-## Technologies and Packages
-
-- **Flutter / Dart** - cross-platform application UI. The Dart SDK constraint in `pubspec.yaml` is
-  `^3.12.2`.
-- **Material** and **Cupertino** widgets - Flutter UI foundation and Cupertino icon package.
-- **`flutter_svg`** - rendering bundled SVG icons.
-- **`flutter_test`** - Flutter widget-testing support.
-- **FlutterGen (`flutter_gen_runner`)** - generated Dart accessors for assets and fonts.
-- **`build_runner`** - code-generation tooling.
-- **`flutter_lints`** - analyzer lint rules.
-- **`flutter_launcher_icons`** and **`flutter_native_splash`** - configured launcher icon and native
-  splash asset generation.
-
-The latter packages are development/build tooling, not application services. No Bloc, Cubit,
-Provider, Riverpod, HTTP client, Firebase, or database package is declared.
-
-## Architecture and State
-
-The app uses a small feature-oriented folder layout, with shared presentation components and core
-routing/theme files. It does not currently have domain/data layers such as models, repositories,
-services, or data sources.
-
-State is local to widgets using Flutter's `StatefulWidget`, `setState`, a `TextEditingController`,
-and an `AnimationController`. `LayoutView` stores the selected tab index; the splash screen manages
-its animation; the login screen manages password visibility and form fields. There is no app-wide
-state-management solution.
-
-### Navigation and data flow
-
-`main.dart` creates a `MaterialApp` using `AppConfig.onGenerativeRoute` and `AppRouteName`. The
-initial named route shows the splash screen, which replaces the route stack with Login after four
-seconds. Login's current button handler replaces the route stack with `LayoutView`. Within that
-view, tapping a bottom-navigation item updates a local index and displays one of four screen
-widgets.
-
-Dashboard data is embedded as literal strings and lists in `HomeScreen`; no network or local storage
-data flow exists.
-
-## Backend, APIs, and Authentication
-
-No backend, API integration, database, Firebase service, or bank connectivity is implemented in the
-inspected source. Bank names/logos and connected-bank wording are part of the prototype UI only.
-
-The login screen performs local format/strength checks through form validators, but the button
-handler does not call form validation or authenticate credentials. Google and Apple sign-in controls
-have empty handlers. There is no user session, authorization, or credential persistence.
-
-## UI and Assets
-
-The shared theme uses a dark background and Manrope as the default font. The UI defines a dark
-navy/purple palette, gradients, translucent/glass-style panels, and bundled imagery. Manrope (
-regular, medium, semibold, bold) and Poppins (regular) font files are declared in `pubspec.yaml`.
-Image and SVG assets are stored under `assets/images/` and `assets/icons/`; FlutterGen output is
-under `lib/core/gen/`.
-
-## Project Structure
+The source is organized by app feature and presentation screen, with shared widgets and core
+routing, theme, and generated asset accessors. Widget-local state is managed with Flutter
+`StatefulWidget` and `setState`; the project has no app-wide state management, domain/data layers,
+or repository/service layer.
 
 ```text
 .
-|-- android/                         # Android app and Gradle configuration
-|-- assets/
-|   |-- fonts/                       # Manrope and Poppins font files
-|   |-- icons/                       # SVG icons
-|   `-- images/                      # Branding, dashboard, and bank imagery
-|-- ios/                             # iOS app, Xcode project, and asset catalogs
-|-- lib/
-|   |-- Custome_Widgets/             # Shared presentation widgets
-|   |-- Features/
-|   |   |-- LayoutView/presentation/ # Main tab shell and Home/Analysis/Health/Insights
-|   |   `-- SignIn/presentation/     # Login screen
-|   |-- core/
-|   |   |-- AppRoutes/               # Route names and route generation
-|   |   |-- SplashScreen/            # Animated splash screen
-|   |   |-- Theme/                   # App colors and theme
-|   |   `-- gen/                     # Generated asset/font accessors
-|   `-- main.dart                    # Application entry point
-|-- test/                            # Widget test scaffold
-|-- pubspec.yaml                     # SDK constraint, dependencies, assets, fonts
-`-- README.md
+├── android/                         # Android project and Gradle configuration
+├── ios/                             # iOS Xcode project and assets
+├── assets/
+│   ├── fonts/                       # Manrope and Poppins font files
+│   ├── icons/                       # SVG interface icons
+│   └── images/                      # Branding, backgrounds, and bank imagery
+├── lib/
+│   ├── Custome_Widgets/             # Shared presentation widgets
+│   ├── Features/
+│   │   ├── LayoutView/presentation/ # Main navigation and finance screens
+│   │   └── SignIn/presentation/     # Login screen
+│   ├── core/
+│   │   ├── AppRoutes/               # Named route definitions and routing
+│   │   ├── SplashScreen/            # Animated splash screen
+│   │   ├── Theme/                   # App theme and color palette
+│   │   └── gen/                     # Generated asset/font accessors
+│   └── main.dart                    # App entry point
+├── test/                            # Widget test scaffold
+└── pubspec.yaml                     # SDK, dependencies, assets, and fonts
 ```
 
-## Requirements and Setup
+## Screens & App Flow
 
-Install the Flutter SDK with Dart `^3.12.2` support and configure at least one Android or iOS
-development target using the official Flutter platform setup instructions. From the repository root,
-fetch the declared packages:
+1. `main.dart` starts a `MaterialApp` with named route generation and the app theme.
+2. The initial route opens `SplashScreen`; its four-second animation then replaces the route stack
+   with `LoginScreen`.
+3. The Log in button replaces the route stack with `LayoutView`. This navigation currently does not
+   depend on the entered credentials.
+4. `LayoutView` uses a bottom navigation bar to switch locally between Home, Analysis, Health, and
+   Insights.
+5. The Home screen can open `LoanRecommendationPage`; its Back control returns to the previous
+   screen.
 
-```bash
-flutter pub get
-```
+The dashboard, chart categories, health score, insights, and loan offers are embedded as display
+content in the Dart screens. They are not populated from a data service.
 
-If the Flutter SDK is not already available on your `PATH`, use its full executable path instead.
-Android builds also require the Android SDK/toolchain; iOS builds require macOS and Xcode.
+## APIs & Backend Integration
 
-## Run the App
+No API client, Firebase integration, database, backend service, bank connection, or remote
+authentication is present in the declared packages or app source. The email and password validators
+are local form helpers; the current login handler does not invoke form validation or verify
+credentials. Google and Apple controls are visual only. Bank connection text and logos are prototype
+content, not evidence of a live connection.
 
-Connect a simulator/emulator or device, then run:
+## Installation & Setup
+
+1. Install Flutter with a Dart SDK compatible with the `^3.12.2` constraint in `pubspec.yaml`.
+2. Configure an Android or iOS development environment. Android requires the Android SDK and
+   toolchain; iOS builds require macOS and Xcode.
+3. From the repository root, fetch the project dependencies:
+
+   ```bash
+   flutter pub get
+   ```
+
+No API keys, service credentials, or environment variables are required by the current app source.
+
+## How to Run
+
+Start an emulator/simulator or connect a device, then run:
 
 ```bash
 flutter devices
 flutter run
 ```
 
-The platform folders contain Android and iOS project scaffolding. No service credentials or
-environment variables are required by the current Dart source.
+## Project Status
 
-## Tests
-
-A default Flutter widget-test scaffold exists at `test/widget_test.dart`. It still contains the
-generated counter-app smoke test, while the current application does not render that counter. Treat
-it as an unadapted scaffold rather than coverage of Synera's screens.
-
-## Screenshots
-
-No application screenshots are included in the repository.
-
-## Potential Next Steps
-
-- Connect the login form to an authentication flow and implement the advertised social sign-in
-  actions.
-- Replace illustrative dashboard values with a defined data source and clearly handled loading/error
-  states.
-- Implement the Analysis, Health, and Insights destinations.
-- Replace the placeholder widget test with tests for the current navigation and screen behavior.
+The repository contains Android and iOS project scaffolding and a functional set of prototype
+screens. Financial content is illustrative and static; authentication, social sign-in, bank
+connectivity, and backend data flows are not implemented. The existing `test/widget_test.dart` is
+the default counter-app test scaffold and does not currently test Synera behavior. No app
+screenshots are included in the repository.
